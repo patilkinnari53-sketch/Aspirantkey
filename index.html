@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Prep · Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="app-wrapper">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo" onclick="location.href='index.html'">
+        <i class="fa-solid fa-graduation-cap"></i> UPSC Prep
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="subjects.html">Subjects</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="quiz.html">Quiz</a>
+      </div>
+      <div class="profile-badge" id="profileBadge">
+        <i class="fa-solid fa-user-circle"></i>
+        <span id="usernameDisplay">Guest</span>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Crack UPSC with smart preparation</h1>
+        <p>
+          Master every subject with structured notes, interactive quizzes,
+          and a personal dashboard that tracks your progress toward the civil services exam.
+        </p>
+        <div class="cta-group">
+          <a href="login.html" class="btn-primary">
+            Start Learning <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="subjects.html" class="btn-outline">
+            <i class="fa-solid fa-book-open"></i> Explore Subjects
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-graphic">
+        <div class="floating-card card1"><i class="fa-solid fa-book"></i><span>Polity</span></div>
+        <div class="floating-card card2"><i class="fa-solid fa-landmark"></i><span>History</span></div>
+        <div class="floating-card card3"><i class="fa-solid fa-atom"></i><span>Science</span></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-info"><h4>25K+</h4><p>Active Aspirants</p></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fa-solid fa-question-circle"></i></div>
+        <div class="stat-info"><h4>5000+</h4><p>Practice Questions</p></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fa-solid fa-book-open"></i></div>
+        <div class="stat-info"><h4>120+</h4><p>Study Notes</p></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+        <div class="stat-info"><h4>98%</h4><p>Success Rate</p></div>
+      </div>
+    </div>
+
+    <!-- SUBJECTS -->
+    <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Popular Subjects</h2>
+    <div class="subjects-grid">
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-landmark"></i></div>
+        <h3>Indian Polity</h3>
+        <p>Constitution & governance</p>
+        <span class="progress-badge">45% done</span>
+      </div>
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-scroll"></i></div>
+        <h3>History</h3>
+        <p>Ancient to Modern India</p>
+        <span class="progress-badge">30% done</span>
+      </div>
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-globe"></i></div>
+        <h3>Geography</h3>
+        <p>World & Indian geography</p>
+        <span class="progress-badge">60% done</span>
+      </div>
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-atom"></i></div>
+        <h3>Science & Tech</h3>
+        <p>Physics, bio, space</p>
+        <span class="progress-badge">20% done</span>
+      </div>
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Economy</h3>
+        <p>Budget, banking, trade</p>
+        <span class="progress-badge">50% done</span>
+      </div>
+      <div class="subject-card" onclick="location.href='subjects.html'">
+        <div class="subject-icon"><i class="fa-solid fa-newspaper"></i></div>
+        <h3>Current Affairs</h3>
+        <p>Daily news & editorials</p>
+        <span class="progress-badge">75% done</span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <h2 class="section-title"><i class="fa-solid fa-bolt"></i> Why UPSC Prep?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+        <h3>Smart Timetable</h3>
+        <p>Plan your daily study schedule with automatic reminders and progress tracking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>Interactive Quizzes</h3>
+        <p>Test your knowledge with MCQs, instant feedback, and detailed explanations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <h3>Progress Analytics</h3>
+        <p>Visual dashboards show your strengths, weak areas, and overall readiness.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <h3>Curated Notes</h3>
+        <p>Concise, exam-oriented notes prepared by UPSC toppers and subject experts.</p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="socials">
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-youtube"></i>
+      </div>
+      <p>© 2026 UPSC Prep · Made for aspirants, by aspirants.</p>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
