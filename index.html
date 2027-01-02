@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AspirantKey — UPSC CSE Preparation Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              indigo: '#1e1b4b',
+              royal: '#1d4ed8',
+              saffron: '#f59e0b',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .hero-gradient {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 45%, #1d4ed8 100%);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-ticker {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 35s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased flex flex-col min-h-screen transition-colors duration-200">
+
+  <!-- Current Affairs Ticker -->
+  <div class="bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold py-2 overflow-hidden relative z-50">
+    <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+      <span class="bg-slate-950 text-amber-400 px-2.5 py-0.5 rounded-full text-xs uppercase tracking-wider shrink-0">
+        <i class="fa-solid fa-bolt mr-1"></i> Daily Updates
+      </span>
+      <div class="overflow-hidden w-full">
+        <div class="animate-ticker">
+          • The Hindu Editorial: Strengthening Federalism & Finance Commission Reforms &nbsp;&nbsp;|&nbsp;&nbsp;
+          • Indian Express: India's Green Hydrogen Mission Crosses New Capacity Milestone &nbsp;&nbsp;|&nbsp;&nbsp;
+          • Daily Live Quiz: 10 High-Yield Polity & Environment MCQs (+2 / -0.66) &nbsp;&nbsp;|&nbsp;&nbsp;
+          • PIB Brief: Key Highlights from the Latest Economic Review &nbsp;&nbsp;|&nbsp;&nbsp;
+          • PYQ Vault Updated: 2018–2026 Prelims & Mains Questions Added
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+          <div class="w-10 h-10 rounded-xl hero-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+            <i class="fa-solid fa-key text-amber-400 text-lg"></i>
+          </div>
+          <div>
+            <span class="font-serif font-bold text-xl tracking-tight text-indigo-950 dark:text-white">
+              Aspirant<span class="text-blue-600 dark:text-amber-400">Key</span>
+            </span>
+            <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-1 tracking-wider uppercase">UPSC CSE Hub</p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Home</button>
+          <button onclick="navigateTo('notes')" data-nav="notes" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Study Notes</button>
+          <button onclick="navigateTo('newspapers')" data-nav="newspapers" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Daily Newspapers</button>
+          <button onclick="navigateTo('quiz')" data-nav="quiz" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Live Quiz</button>
+          <button onclick="navigateTo('practice')" data-nav="practice" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">Practice Qs</button>
+          <button onclick="navigateTo('pyqs')" data-nav="pyqs" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold transition">PYQs</button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Bookmarks Button -->
+          <button onclick="openBookmarksModal()" title="Saved Bookmarks" class="relative p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-bookmark"></i>
+            <span id="bookmarkCount" class="absolute -top-0.5 -right-0.5 bg-amber-500 text-slate-950 text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Dark/Light Mode Toggle -->
+          <button id="themeToggle" onclick="toggleTheme()" title="Toggle Theme" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" data-nav="home" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Home</button>
+      <button onclick="navigateTo('notes'); toggleMobileMenu()" data-nav="notes" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Study Notes</button>
+      <button onclick="navigateTo('newspapers'); toggleMobileMenu()" data-nav="newspapers" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Daily Newspapers</button>
+      <button onclick="navigateTo('quiz'); toggleMobileMenu()" data-nav="quiz" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Live Quiz</button>
+      <button onclick="navigateTo('practice'); toggleMobileMenu()" data-nav="practice" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">Practice Qs</button>
+      <button onclick="navigateTo('pyqs'); toggleMobileMenu()" data-nav="pyqs" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">PYQs</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <!-- ==================== 1. HOME PAGE ==================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Banner -->
+      <div class="hero-gradient text-white py-16 sm:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-amber-300 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase">
+              <i class="fa-solid fa-graduation-cap"></i> Your All-in-One UPSC Companion
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              Unlock Your IAS Dream with <span class="text-amber-400">AspirantKey</span>
+            </h1>
+            <p class="text-blue-100 text-lg max-w-2xl leading-relaxed">
+              Structured GS notes, daily newspaper summaries, realistic negative-marking quizzes (+2 / -0.66), topic-wise practice questions, and solved PYQs (2018–2026) — all in one fast, distraction-free workspace.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigateTo('quiz')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> Start Daily Quiz
+              </button>
+              <button onclick="navigateTo('notes')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl backdrop-blur-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-book-open"></i> Browse Study Notes
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Quick Stats Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-2xl space-y-5">
+              <h3 class="text-lg font-bold flex items-center gap-2 text-amber-300">
+                <i class="fa-solid fa-chart-line"></i> Preparation Snapshot
+              </h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-slate-950/30 rounded-xl p-4">
+                  <p class="text-2xl font-extrabold text-white">50+</p>
+                  <p class="text-xs text-blue-200 mt-1">GS Study Notes</p>
+                </div>
+                <div class="bg-slate-950/30 rounded-xl p-4">
+                  <p class="text-2xl font-extrabold text-emerald-400">Daily</p>
+                  <p class="text-xs text-blue-200 mt-1">Hindu & IE Briefs</p>
+                </div>
+                <div class="bg-slate-950/30 rounded-xl p-4">
+                  <p class="text-2xl font-extrabold text-amber-400">+2 / -0.66</p>
+                  <p class="text-xs text-blue-200 mt-1">Exact UPSC Marking</p>
+                </div>
+                <div class="bg-slate-950/30 rounded-xl p-4">
+                  <p class="text-2xl font-extrabold text-white">2018–26</p>
+                  <p class="text-xs text-blue-200 mt-1">PYQ Archive</p>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-blue-100">
+                <span><i class="fa-solid fa-bookmark text-amber-400 mr-1"></i> Progress saved locally</span>
+                <button onclick="navigateTo('pyqs')" class="text-amber-300 hover:underline font-semibold">Explore PYQs →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">Everything You Need to Crack CSE</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3">Jump straight into any module designed specifically around the UPSC Prelims and Mains syllabus.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div onclick="navigateTo('notes')" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">GS Study Notes</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Crisp revision notes covering Polity, Modern History, Geography, Economy, Environment, and Science & Tech.</p>
+          </div>
+
+          <div onclick="navigateTo('newspapers')" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-newspaper"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Daily Newspapers</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Curated editorial summaries from The Hindu, The Indian Express, and PIB releases mapped to GS papers.</p>
+          </div>
+
+          <div onclick="navigateTo('quiz')" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Live Prelims Quiz</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Timed MCQ test simulator with exact +2 for correct, -0.66 for incorrect answers, and instant detailed explanations.</p>
+          </div>
+
+          <div onclick="navigateTo('practice')" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Practice Questions</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Subject-wise Prelims statements & Mains answer-writing prompts with key points and structural hints.</p>
+          </div>
+
+          <div onclick="navigateTo('pyqs')" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">PYQ Vault (2018–2026)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Filter previous year questions by year, subject, and stage (Prelims/Mains) with verified solutions.</p>
+          </div>
+
+          <div onclick="openBookmarksModal()" class="cursor-pointer card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-400 flex items-center justify-center text-xl mb-4">
+              <i class="fa-solid fa-bookmark"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Saved Revision List</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Bookmark important notes and editorials for quick last-minute revision. Stored safely in your browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDY NOTES PAGE ==================== -->
+    <section id="page-notes" class="page-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">Study Notes</h1>
+            <p class="text-slate-600 dark:text-slate-400 mt-1">High-yield GS revision notes organized by subject.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input id="notesSearch" type="text" oninput="renderNotes()" placeholder="Search notes..." class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <select id="notesSubjectFilter" onchange="renderNotes()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="All">All Subjects</option>
+              <option value="Polity">Polity</option>
+              <option value="History">History</option>
+              <option value="Economy">Economy</option>
+              <option value="Geography">Geography</option>
+              <option value="Environment">Environment</option>
+            </select>
+          </div>
+        </div>
+        <div id="notesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DAILY NEWSPAPERS PAGE ==================== -->
+    <section id="page-newspapers" class="page-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">Daily Newspapers & Editorials</h1>
+            <p class="text-slate-600 dark:text-slate-400 mt-1">UPSC-relevant summaries from The Hindu, Indian Express, and PIB.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="newsFilterBtns">
+            <button onclick="filterNews('All')" class="news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 text-white">All Sources</button>
+            <button onclick="filterNews('The Hindu')" class="news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 dark:bg-slate-800">The Hindu</button>
+            <button onclick="filterNews('Indian Express')" class="news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 dark:bg-slate-800">Indian Express</button>
+            <button onclick="filterNews('PIB')" class="news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 dark:bg-slate-800">PIB</button>
+          </div>
+        </div>
+        <div id="newsGrid" class="grid md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LIVE QUIZ PAGE ==================== -->
+    <section id="page-quiz" class="page-section py-12">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">UPSC Live Prelims Quiz</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">Official marking scheme: <span class="text-emerald-600 dark:text-emerald-400 font-bold">+2.0</span> Correct | <span class="text-rose-600 dark:text-rose-400 font-bold">-0.66</span> Wrong</p>
+        </div>
+
+        <div id="quizContainer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-md">
+          <!-- Start Screen -->
+          <div id="quizStart" class="text-center space-y-6 py-6">
+            <div class="w-16 h-16 mx-auto rounded-2xl hero-gradient text-amber-400 flex items-center justify-center text-3xl shadow-lg">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-bold">Daily GS Prelims Challenge</h2>
+              <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">5 curated UPSC-style statements covering Polity, Economy, History, Environment & Geography. Time limit: 5 minutes.</p>
+            </div>
+            <button onclick="startQuiz()" class="hero-gradient text-white font-bold px-8 py-3 rounded-xl shadow-lg hover:opacity-95 transition">
+              Begin Test Now <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+
+          <!-- Active Quiz Screen -->
+          <div id="quizActive" class="hidden space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+              <span id="quizProgress" class="text-sm font-bold text-blue-600 dark:text-amber-400">Question 1 of 5</span>
+              <span class="text-sm font-mono font-bold bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-lg">
+                <i class="fa-solid fa-clock text-rose-500 mr-1"></i> <span id="quizTimer">05:00</span>
+              </span>
+            </div>
+            <div id="quizQuestionText" class="text-lg font-semibold leading-relaxed"></div>
+            <div id="quizOptions" class="space-y-3"></div>
+            <div id="quizExplanation" class="hidden bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-sm"></div>
+            <div class="flex justify-between items-center pt-4 border-t border-slate-200 dark:border-slate-800">
+              <button onclick="skipQuestion()" class="text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">Skip</button>
+              <button id="quizNextBtn" onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-xl transition">Next Question →</button>
+            </div>
+          </div>
+
+          <!-- Results Screen -->
+          <div id="quizResult" class="hidden text-center space-y-6 py-4">
+            <h2 class="text-3xl font-serif font-bold text-indigo-950 dark:text-white">Test Completed!</h2>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4">
+                <p id="resCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Correct (+2)</p>
+              </div>
+              <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl p-4">
+                <p id="resWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Wrong (-0.66)</p>
+              </div>
+              <div class="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-xl p-4">
+                <p id="resScore" class="text-2xl font-extrabold text-indigo-700 dark:text-amber-400">0.00</p>
+                <p class="text-xs text-slate-600 dark:text-slate-400">Final Score / 10</p>
+              </div>
+            </div>
+            <button onclick="startQuiz()" class="hero-gradient text-white font-bold px-6 py-3 rounded-xl shadow hover:opacity-95 transition">
+              <i class="fa-solid fa-rotate-right mr-2"></i> Retake Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PRACTICE QUESTIONS PAGE ==================== -->
+    <section id="page-practice" class="page-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">Practice Questions</h1>
+          <p class="text-slate-600 dark:text-slate-400 mt-1">Topic-wise Prelims MCQs and Mains answer-writing prompts with model frameworks.</p>
+        </div>
+        <div id="practiceList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PYQS PAGE ==================== -->
+    <section id="page-pyqs" class="page-section py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-indigo-950 dark:text-white">PYQ Vault (2018–2026)</h1>
+            <p class="text-slate-600 dark:text-slate-400 mt-1">Previous Year Questions with instant solution reveal.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="pyqYearFilter" onchange="renderPYQs()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+              <option value="All">All Years</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+            </select>
+            <select id="pyqSubjectFilter" onchange="renderPYQs()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+              <option value="All">All Subjects</option>
+              <option value="Polity">Polity</option>
+              <option value="Economy">Economy</option>
+              <option value="History">History</option>
+              <option value="Environment">Environment</option>
+            </select>
+          </div>
+        </div>
+        <div id="pyqList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reader Modal (for Notes / News) -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+      <button onclick="closeModal('readerModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 mb-3"></span>
+      <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold mb-4"></h2>
+      <div id="modalBody" class="text-slate-700 dark:text-slate-300 leading-relaxed space-y-3 text-sm sm:text-base"></div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarksModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
+      <button onclick="closeModal('bookmarksModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2 class="font-serif text-2xl font-bold mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-bookmark text-amber-500"></i> Saved Bookmarks
+      </h2>
+      <div id="bookmarksList" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Multi-Column Footer -->
+  <footer class="bg-indigo-950 text-slate-300 mt-auto border-t border-indigo-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-amber-400">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <span class="font-serif font-bold text-xl text-white">Aspirant<span class="text-amber-400">Key</span></span>
+        </div>
+        <p class="text-sm text-indigo-200 max-w-md">
+          Built to empower UPSC Civil Services aspirants with structured study notes, crisp newspaper briefs, realistic quizzes, and organized PYQs—all free and accessible from any device.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3 text-sm uppercase tracking-wider">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-indigo-200">
+          <li><button onclick="navigateTo('notes')" class="hover:text-amber-400 transition">Study Notes</button></li>
+          <li><button onclick="navigateTo('newspapers')" class="hover:text-amber-400 transition">Daily Newspapers</button></li>
+          <li><button onclick="navigateTo('quiz')" class="hover:text-amber-400 transition">Live Quiz</button></li>
+          <li><button onclick="navigateTo('practice')" class="hover:text-amber-400 transition">Practice Questions</button></li>
+          <li><button onclick="navigateTo('pyqs')" class="hover:text-amber-400 transition">PYQ Vault</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3 text-sm uppercase tracking-wider">Connect</h4>
+        <p class="text-sm text-indigo-200 mb-3">Stay consistent. Revise daily.</p>
+        <div class="flex gap-3 text-lg">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-indigo-900 py-4 text-center text-xs text-indigo-300">
+      © 2027 AspirantKey. Designed for UPSC CSE Aspirants.
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- DATA ----------
+    const studyNotes = [
+      {
+        id: 'n1', subject: 'Polity', readTime: '6 min read',
+        title: 'Fundamental Rights vs Directive Principles (DPSP)',
+        summary: 'Key constitutional articles (12–51), enforceability, and landmark Supreme Court judgments balancing individual liberty and socio-economic justice.',
+        content: `<p><strong>Fundamental Rights (Part III, Articles 12–35)</strong> are justiciable rights inspired by the US Bill of Rights. They establish political democracy.</p>
+                  <p><strong>Directive Principles of State Policy (Part IV, Articles 36–51)</strong> are non-justiciable guidelines inspired by the Irish Constitution, aiming to establish a welfare state.</p>
+                  <ul class="list-disc pl-5 space-y-1"><li><strong>Minerva Mills Case (1980):</strong> The Constitution is founded on the bedrock of the balance between Fundamental Rights and DPSP.</li><li><strong>Article 31C:</strong> Protects laws giving effect to Articles 39(b) and 39(c) from challenges under Articles 14 and 19.</li></ul>`
+      },
+      {
+        id: 'n2', subject: 'Economy', readTime: '5 min read',
+        title: 'Monetary Policy Tools of the RBI',
+        summary: 'Quantitative tools (Repo, Reverse Repo, CRR, SLR, OMO) vs Qualitative tools used to manage inflation and liquidity in India.',
+        content: `<p>The <strong>Monetary Policy Committee (MPC)</strong> sets the policy repo rate to achieve the inflation target of <strong>4% ± 2%</strong>.</p>
+                  <ul class="list-disc pl-5 space-y-1"><li><strong>Repo Rate:</strong> Rate at which RBI lends short-term funds to commercial banks against government securities.</li><li><strong>CRR (Cash Reserve Ratio):</strong> Percentage of NDTL banks must keep as cash with the RBI (no interest paid).</li><li><strong>SLR (Statutory Liquidity Ratio):</strong> Percentage of NDTL banks must maintain in liquid assets like gold, cash, or G-Secs.</li></ul>`
+      },
+      {
+        id: 'n3', subject: 'History', readTime: '7 min read',
+        title: 'Non-Cooperation vs Civil Disobedience Movement',
+        summary: 'Comparative overview of causes, methods, social participation, and political outcomes of Gandhi’s two landmark mass movements.',
+        content: `<p><strong>Non-Cooperation Movement (1920–22):</strong> Launched against the Rowlatt Act, Jallianwala Bagh massacre, and Khilafat issue. Focused on surrendering titles and boycotting institutions.</p>
+                  <p><strong>Civil Disobedience Movement (1930–34):</strong> Started with the Dandi March. Explicitly involved breaking unjust colonial laws like the Salt Law, with massive participation from women and business groups.</p>`
+      },
+      {
+        id: 'n4', subject: 'Environment', readTime: '5 min read',
+        title: 'Ramsar Wetlands & Biodiversity Hotspots in India',
+        summary: 'Criteria for designating Wetlands of International Importance, Montreux Record sites, and India’s four biodiversity hotspots.',
+        content: `<p>India has four biodiversity hotspots: <strong>The Himalayas, Indo-Burma, Western Ghats, and Sundaland</strong>.</p>
+                  <p>The <strong>Montreux Record</strong> is a register of wetland sites on the List of Wetlands of International Importance where changes in ecological character have occurred, are occurring, or are likely to occur. Currently, <strong>Keoladeo National Park</strong> and <strong>Loktak Lake</strong> are on the record in India.</p>`
+      },
+      {
+        id: 'n5', subject: 'Geography', readTime: '6 min read',
+        title: 'Indian Monsoon Mechanism & El Niño Impact',
+        summary: 'Differential heating, ITCZ shift, Somali Jet, Tropical Easterly Jet, and how ENSO/IOD influence rainfall distribution.',
+        content: `<p>The Southwest Monsoon is driven by the northward shift of the <strong>Inter-Tropical Convergence Zone (ITCZ)</strong> over the Gangetic plain, heating of the Tibetan Plateau, and the Mascarene High pressure system.</p>
+                  <p><strong>El Niño</strong> generally suppresses monsoon rainfall over India, while a <strong>Positive Indian Ocean Dipole (IOD)</strong> can counter its negative impact.</p>`
+      },
+      {
+        id: 'n6', subject: 'Polity', readTime: '4 min read',
+        title: 'Anti-Defection Law (Tenth Schedule)',
+        summary: 'Grounds for disqualification, exceptions (merger provision), and key Supreme Court rulings like Kihoto Hollohan (1992).',
+        content: `<p>Added by the <strong>52nd Constitutional Amendment Act, 1985</strong>. A member can be disqualified for voluntarily giving up party membership or voting against the party whip.</p>
+                  <p>In <strong>Kihoto Hollohan (1992)</strong>, the Supreme Court held that the Speaker’s decision under the Tenth Schedule is subject to judicial review on grounds of mala fides or perversity.</p>`
+      }
+    ];
+
+    const newspapersData = [
+      {
+        id: 'nw1', source: 'The Hindu', gs: 'GS II — Polity', date: 'Daily Editorial',
+        title: 'Strengthening Fiscal Federalism & Finance Commission',
+        summary: 'Analyzing the tension between vertical devolution of taxes, rising cess/surcharge shares, and the fiscal autonomy of states.',
+        content: `<p><strong>Context:</strong> States have highlighted that cesses and surcharges—which are excluded from the divisible pool—have reduced their effective share of central tax revenue.</p><p><strong>Way Forward:</strong> Transparent criteria for devolution, rationalizing centrally sponsored schemes, and incentivizing state-level revenue reforms.</p>`
+      },
+      {
+        id: 'nw2', source: 'Indian Express', gs: 'GS III — Economy', date: 'Explained Series',
+        title: 'India’s Green Hydrogen Push: Opportunities & Challenges',
+        summary: 'How electrolyzer manufacturing subsidies and renewable energy scaling can decarbonize steel, fertilizers, and heavy transport.',
+        content: `<p><strong>Key Takeaway:</strong> Green hydrogen produced via electrolysis using renewable power is vital for India’s Net Zero 2070 goal.</p><p><strong>Challenges:</strong> High capital cost of electrolyzers, water availability, and building safe storage and pipeline infrastructure.</p>`
+      },
+      {
+        id: 'nw3', source: 'PIB', gs: 'GS III — Sci & Tech', date: 'Official Release',
+        title: 'Digital Public Infrastructure & Global Expansion',
+        summary: 'Highlights of India’s DPI stack (Aadhaar, UPI, DigiLocker) being adopted as open-source frameworks by partner nations.',
+        content: `<p>India’s DPI model demonstrates how interoperable digital rails can accelerate financial inclusion, reduce leakages in welfare delivery, and stimulate private-sector innovation.</p>`
+      },
+      {
+        id: 'nw4', source: 'The Hindu', gs: 'GS III — Environment', date: 'Lead Article',
+        title: 'Urban Heat Islands & Climate-Resilient City Planning',
+        summary: 'Why Indian metros face rising night-time temperatures and the role of blue-green infrastructure in mitigation.',
+        content: `<p>Rapid concretization and loss of urban wetlands trap heat. Solutions include cool roofs, urban forests, passive building ventilation, and heat action plans tailored to vulnerable outdoor workers.</p>`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: 'With reference to the Constitution of India, the "Procedure Established by Law" is originally borrowed from which country?',
+        options: ['United States of America', 'Japan', 'United Kingdom', 'Ireland'],
+        answer: 1,
+        explanation: 'Article 21 uses the phrase "Procedure Established by Law," which is borrowed from the Japanese Constitution.'
+      },
+      {
+        q: 'Which of the following statements about the Monetary Policy Committee (MPC) is correct?',
+        options: [
+          'It is chaired by the Union Finance Minister.',
+          'It has 6 members: 3 from RBI and 3 appointed by the Central Government.',
+          'Its decisions are advisory and not binding on the RBI.',
+          'It targets a GDP growth rate of 8% annually.'
+        ],
+        answer: 1,
+        explanation: 'The MPC is a statutory 6-member body chaired by the RBI Governor, with 3 officials from the RBI and 3 members appointed by the Central Government.'
+      },
+      {
+        q: 'In the context of Indian biodiversity, which of the following sites is currently included in the Montreux Record?',
+        options: ['Chilika Lake', 'Loktak Lake', 'Wular Lake', 'Sunderbans Wetland'],
+        answer: 1,
+        explanation: 'Loktak Lake (Manipur) and Keoladeo National Park (Rajasthan) are the two Indian wetlands currently on the Montreux Record. Chilika Lake was removed in 2002.'
+      },
+      {
+        q: 'The "Ilbert Bill Controversy" (1883) was related to which of the following?',
+        options: [
+          'Restriction on the vernacular press',
+          'Removal of disqualifications imposed on Indian magistrates regarding trying Europeans',
+          'Reduction of the maximum age for ICS exams',
+          'Partition of Bengal'
+        ],
+        answer: 1,
+        explanation: 'The Ilbert Bill sought to empower senior Indian magistrates to try European subjects in criminal cases, sparking fierce opposition from the European community.'
+      },
+      {
+        q: 'If the RBI increases the Cash Reserve Ratio (CRR), what is the immediate likely effect on the economy?',
+        options: [
+          'Increase in money supply and inflation',
+          'Reduction in the lending capacity of commercial banks',
+          'Depreciation of the Indian Rupee',
+          'Increase in government fiscal deficit'
+        ],
+        answer: 1,
+        explanation: 'A higher CRR requires banks to park more cash with the RBI, reducing the funds available for lending and tightening liquidity.'
+      }
+    ];
+
+    const practiceQuestions = [
+      {
+        type: 'Prelims MCQ', subject: 'Polity',
+        q: 'Consider the following: 1. Right to Education 2. Right to Property 3. Right to Privacy. Which of these are Fundamental Rights under Part III of the Indian Constitution?',
+        hint: 'Answer: 1 and 3 only. Right to Property was moved to Article 300A (constitutional legal right) by the 44th Amendment Act, 1978.'
+      },
+      {
+        type: 'Mains GS-II', subject: 'Governance',
+        q: 'Discuss the role of e-Governance in improving transparency and last-mile delivery of public welfare schemes in India. (150 words)',
+        hint: 'Framework: Intro (define e-Governance & DBT) → Body (Benefits: leakages reduced, speed; Challenges: digital divide, data privacy) → Way forward (DPI + human touchpoints).'
+      },
+      {
+        type: 'Prelims MCQ', subject: 'Geography',
+        q: 'Which river basin in India is bounded by the Vindhya range to the north and the Satpura range to the south?',
+        hint: 'Answer: Narmada River. It flows westward through a structural rift valley between the Vindhya and Satpura ranges.'
+      },
+      {
+        type: 'Mains GS-III', subject: 'Environment',
+        q: 'Climate change poses a disproportionate threat to coastal Indian cities. Outline key adaptation measures needed for urban resilience. (250 words)',
+        hint: 'Framework: Intro (Sea-level rise & cyclones) → Key risks (flooding, salinity) → Solutions (mangrove restoration, CRZ enforcement, resilient drainage, early warning systems).'
+      }
+    ];
+
+    const pyqData = [
+      { year: '2026', subject: 'Polity', stage: 'Prelims', q: 'Which constitutional body submits its report on the distribution of net proceeds of taxes between the Union and the States?', sol: 'The Finance Commission (constituted under Article 280 of the Constitution).' },
+      { year: '2025', subject: 'Economy', stage: 'Prelims', q: 'Which institution is primarily responsible for conducting open market operations (OMOs) in India?', sol: 'The Reserve Bank of India (RBI) buys and sells Government Securities to regulate money supply.' },
+      { year: '2024', subject: 'Environment', stage: 'Prelims', q: 'Under which Act is the National Biodiversity Authority (NBA) established in India?', sol: 'The Biological Diversity Act, 2002.' },
+      { year: '2023', subject: 'History', stage: 'Prelims', q: 'In which year was the Home Rule League launched by Bal Gangadhar Tilak?', sol: 'April 1916 (preceding Annie Besant’s league launched in September 1916).' },
+      { year: '2022', subject: 'Polity', stage: 'Mains GS-II', q: 'Discuss the essential conditions for the exercise of judicial review by the Supreme Court of India.', sol: 'Key points: Constitutional supremacy, separation of powers, Article 13, 32, and 136, and the Basic Structure Doctrine (Kesavananda Bharati, 1973).' },
+      { year: '2021', subject: 'Economy', stage: 'Prelims', q: 'What is the primary objective of the Fiscal Responsibility and Budget Management (FRBM) Act?', sol: 'To ensure inter-generational equity in fiscal management and reduce fiscal deficits through macroeconomic stability.' }
+    ];
+
+    // ---------- STATE & BOOKMARKS ----------
+    let bookmarks = JSON.parse(localStorage.getItem('aspirantkey_bookmarks') || '[]');
+    let currentNewsFilter = 'All';
+
+    function updateBookmarkCount() {
+      document.getElementById('bookmarkCount').textContent = bookmarks.length;
+    }
+
+    function toggleBookmark(id, title, type) {
+      const idx = bookmarks.findIndex(b => b.id === id);
+      if (idx > -1) {
+        bookmarks.splice(idx, 1);
+      } else {
+        bookmarks.push({ id, title, type });
+      }
+      localStorage.setItem('aspirantkey_bookmarks', JSON.stringify(bookmarks));
+      updateBookmarkCount();
+      renderNotes();
+      renderNews();
+    }
+
+    function openBookmarksModal() {
+      const list = document.getElementById('bookmarksList');
+      if (bookmarks.length === 0) {
+        list.innerHTML = `<p class="text-slate-500 text-center py-6">No bookmarks saved yet. Click the bookmark icon on any note or newspaper article!</p>`;
+      } else {
+        list.innerHTML = bookmarks.map(b => `
+          <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-blue-600 dark:text-amber-400">${b.type}</span>
+              <p class="font-semibold text-sm">${b.title}</p>
+            </div>
+            <button onclick="toggleBookmark('${b.id}', '${b.title.replace(/'/g, "\\'")}', '${b.type}'); openBookmarksModal();" class="text-rose-500 hover:text-rose-700 p-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('bookmarksModal').classList.remove('hidden');
+    }
+
+    // ---------- NAVIGATION & THEME ----------
+    function navigateTo(page) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+        if (btn.dataset.nav === page) {
+          btn.classList.add('bg-blue-50', 'text-blue-700', 'dark:bg-slate-800', 'dark:text-amber-400');
+        } else {
+          btn.classList.remove('bg-blue-50', 'text-blue-700', 'dark:bg-slate-800', 'dark:text-amber-400');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('aspirantkey_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+    }
+
+    function openModal(badge, title, bodyHtml) {
+      document.getElementById('modalBadge').textContent = badge;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('readerModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // ---------- RENDERERS ----------
+    function renderNotes() {
+      const query = (document.getElementById('notesSearch')?.value || '').toLowerCase();
+      const subj = document.getElementById('notesSubjectFilter')?.value || 'All';
+      const filtered = studyNotes.filter(n =>
+        (subj === 'All' || n.subject === subj) &&
+        (n.title.toLowerCase().includes(query) || n.summary.toLowerCase().includes(query))
+      );
+
+      document.getElementById('notesGrid').innerHTML = filtered.map(n => {
+        const isSaved = bookmarks.some(b => b.id === n.id);
+        return `
+          <div class="card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300">${n.subject}</span>
+                <button onclick="toggleBookmark('${n.id}', '${n.title.replace(/'/g, "\\'")}', 'Note')" class="${isSaved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} transition">
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+              </div>
+              <h3 class="text-lg font-bold mb-2">${n.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${n.summary}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+              <span class="text-xs text-slate-500"><i class="fa-regular fa-clock mr-1"></i> ${n.readTime}</span>
+              <button onclick="openModal('${n.subject}', '${n.title.replace(/'/g, "\\'")}', \`${n.content}\`)" class="text-sm font-bold text-blue-600 dark:text-amber-400 hover:underline">Read Note →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterNews(source) {
+      currentNewsFilter = source;
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        if (btn.textContent.includes(source) || (source === 'All' && btn.textContent.includes('All'))) {
+          btn.className = 'news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 text-white';
+        } else {
+          btn.className = 'news-filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-200 dark:bg-slate-800';
+        }
+      });
+      renderNews();
+    }
+
+    function renderNews() {
+      const filtered = newspapersData.filter(n => currentNewsFilter === 'All' || n.source === currentNewsFilter);
+      document.getElementById('newsGrid').innerHTML = filtered.map(n => {
+        const isSaved = bookmarks.some(b => b.id === n.id);
+        return `
+          <div class="card-hover bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${n.source}</span>
+                  <span class="text-xs font-medium text-slate-500">${n.gs}</span>
+                </div>
+                <button onclick="toggleBookmark('${n.id}', '${n.title.replace(/'/g, "\\'")}', 'Editorial')" class="${isSaved ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'} transition">
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+              </div>
+              <h3 class="text-xl font-bold mb-2">${n.title}</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">${n.summary}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+              <span class="text-xs text-slate-500">${n.date}</span>
+              <button onclick="openModal('${n.source} • ${n.gs}', '${n.title.replace(/'/g, "\\'")}', \`${n.content}\`)" class="text-sm font-bold text-blue-600 dark:text-amber-400 hover:underline">Read Summary →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPractice() {
+      document.getElementById('practiceList').innerHTML = practiceQuestions.map((p, i) => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">${p.type}</span>
+            <span class="text-xs font-semibold text-slate-500">${p.subject}</span>
+          </div>
+          <p class="font-semibold text-base mb-4">${p.q}</p>
+          <button onclick="document.getElementById('prac-hint-${i}').classList.toggle('hidden')" class="text-sm font-bold text-blue-600 dark:text-amber-400 hover:underline">
+            <i class="fa-solid fa-lightbulb mr-1"></i> Toggle Answer / Framework
+          </button>
+          <div id="prac-hint-${i}" class="hidden mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-300">
+            ${p.hint}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPYQs() {
+      const yr = document.getElementById('pyqYearFilter')?.value || 'All';
+      const subj = document.getElementById('pyqSubjectFilter')?.value || 'All';
+      const filtered = pyqData.filter(p => (yr === 'All' || p.year === yr) && (subj === 'All' || p.subject === subj));
+
+      document.getElementById('pyqList').innerHTML = filtered.length ? filtered.map((p, i) => `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">${p.year}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${p.stage}</span>
+            <span class="text-xs font-semibold text-slate-500">${p.subject}</span>
+          </div>
+          <p class="font-semibold text-base mb-4">${p.q}</p>
+          <button onclick="document.getElementById('pyq-sol-${i}').classList.toggle('hidden')" class="text-sm font-bold text-blue-600 dark:text-amber-400 hover:underline">
+            <i class="fa-solid fa-check-circle mr-1"></i> View Solution
+          </button>
+          <div id="pyq-sol-${i}" class="hidden mt-3 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm">
+            ${p.sol}
+          </div>
+        </div>
+      `).join('') : `<p class="text-slate-500 text-center py-8">No PYQs match the selected filters.</p>`;
+    }
+
+    // ---------- QUIZ ENGINE ----------
+    let qIdx = 0, correctCount = 0, wrongCount = 0, answered = false, timerInterval = null, timeLeft = 300;
+
+    function startQuiz() {
+      qIdx = 0; correctCount = 0; wrongCount = 0; timeLeft = 300;
+      document.getElementById('quizStart').classList.add('hidden');
+      document.getElementById('quizResult').classList.add('hidden');
+      document.getElementById('quizActive').classList.remove('hidden');
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('quizTimer').textContent = `${m}:${s}`;
+        if (timeLeft <= 0) finishQuiz();
+      }, 1000);
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const item = quizQuestions[qIdx];
+      document.getElementById('quizProgress').textContent = `Question ${qIdx + 1} of ${quizQuestions.length}`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+      document.getElementById('quizExplanation').classList.add('hidden');
+      document.getElementById('quizNextBtn').textContent = qIdx === quizQuestions.length - 1 ? 'Finish Test' : 'Next Question →';
+      document.getElementById('quizOptions').innerHTML = item.options.map((opt, i) => `
+        <button onclick="selectOption(${i})" id="qopt-${i}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition font-medium text-sm">
+          <span class="font-bold mr-2">${String.fromCharCode(65 + i)}.</span> ${opt}
+        </button>
+      `).join('');
+    }
+
+    function selectOption(idx) {
+      if (answered) return;
+      answered = true;
+      const item = quizQuestions[qIdx];
+      const chosenBtn = document.getElementById(`qopt-${idx}`);
+      const correctBtn = document.getElementById(`qopt-${item.answer}`);
+
+      if (idx === item.answer) {
+        correctCount++;
+        chosenBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'dark:bg-emerald-900/50', 'dark:text-emerald-200');
+      } else {
+        wrongCount++;
+        chosenBtn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900', 'dark:bg-rose-900/50', 'dark:text-rose-200');
+        correctBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'dark:bg-emerald-900/50', 'dark:text-emerald-200');
+      }
+      const exp = document.getElementById('quizExplanation');
+      exp.innerHTML = `<strong>Explanation:</strong> ${item.explanation}`;
+      exp.classList.remove('hidden');
+    }
+
+    function skipQuestion() {
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      if (qIdx < quizQuestions.length - 1) {
+        qIdx++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      document.getElementById('quizActive').classList.add('hidden');
+      document.getElementById('quizResult').classList.remove('hidden');
+      const finalScore = (correctCount * 2) - (wrongCount * 0.66);
+      document.getElementById('resCorrect').textContent = correctCount;
+      document.getElementById('resWrong').textContent = wrongCount;
+      document.getElementById('resScore').textContent = finalScore.toFixed(2);
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('aspirantkey_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').className = 'fa-solid fa-sun text-amber-400';
+      }
+      updateBookmarkCount();
+      renderNotes();
+      renderNews();
+      renderPractice();
+      renderPYQs();
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
