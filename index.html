@@ -1,231 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="light" lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPSC Prep · Home</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Custom CSS -->
+  <title>UPSC Aspirant Hub - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <!-- ===== ANIMATED GRADIENT BACKGROUND (same technique as reference) ===== -->
-  <div class="bg-glow"></div>
-  <div style="position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;">
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-  </div>
+<body class="text-slate-800">
+  <div id="header"></div>
 
-  <div class="app-wrapper">
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
-      <div class="container">
-        <a class="navbar-brand logo" href="index.html">
-          <i class="bi bi-mortarboard-fill me-1"></i> UPSC Prep
+  <main class="relative z-10 py-8 md:py-12">
+    <div class="container mx-auto px-4">
+      <!-- HERO -->
+      <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-3xl p-8 md:p-12 mb-12 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-20 -mb-20"></div>
+        <div class="relative flex flex-col md:flex-row items-center gap-8">
+          <div class="w-24 h-24 md:w-32 md:h-32 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center text-5xl md:text-6xl shadow-xl border border-white/30">🏛️</div>
+          <div class="flex-1 text-center md:text-left">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">UPSC Civil Services Exam</h1>
+            <p class="text-lg text-white/90 max-w-2xl">Your complete preparation hub – notes, newspapers, quizzes, practice & PYQs</p>
+          </div>
+          <button onclick="downloadPDF()" class="btn-gradient px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Download Roadmap PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- ROADMAP -->
+      <div class="glass-card p-6 md:p-8 rounded-2xl mb-10">
+        <h2 class="text-2xl font-bold mb-6 flex items-center">
+          <i class="fas fa-road text-purple-600 mr-3"></i> UPSC Preparation Roadmap
+        </h2>
+        <div id="pdf-export-origin" class="roadmap-container">
+          <div class="roadmap-line"></div>
+
+          <div class="roadmap-step">
+            <div class="step-number">1</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Understand the Exam Pattern</h3>
+              <p class="text-slate-600 mt-1">UPSC CSE has 3 stages: Prelims (objective), Mains (written), Interview (personality test).</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">Prelims:</span> GS Paper I + CSAT (qualifying)</div>
+                <div class="path-card"><span class="font-semibold">Mains:</span> 9 papers (Essay, GS I-IV, Optional, etc.)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">2</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Build the Foundation (NCERTs)</h3>
+              <p class="text-slate-600 mt-1">Start with NCERTs (Class 6-12) for History, Geography, Polity, Economy, Science.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">Must-read:</span> NCERT Polity (11-12), Geography (11-12), History (11-12)</div>
+                <div class="path-card"><span class="font-semibold">Newspaper:</span> The Hindu / Indian Express daily</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">3</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Standard Books & Sources</h3>
+              <p class="text-slate-600 mt-1">Refer to standard textbooks and government reports.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">Polity:</span> Laxmikanth</div>
+                <div class="path-card"><span class="font-semibold">History:</span> Spectrum / Bipan Chandra</div>
+                <div class="path-card"><span class="font-semibold">Geography:</span> GC Leong / NCERT</div>
+                <div class="path-card"><span class="font-semibold">Economy:</span> Ramesh Singh</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">4</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Practice Answer Writing</h3>
+              <p class="text-slate-600 mt-1">For Mains, practice daily answer writing with structured format.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">Daily:</span> 2-3 questions from each GS paper</div>
+                <div class="path-card"><span class="font-semibold">Evaluation:</span> Peer review or coaching feedback</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">5</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Solve PYQs & Mock Tests</h3>
+              <p class="text-slate-600 mt-1">Previous Year Questions (PYQs) are crucial. Take regular mock tests.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">PYQs:</span> Last 10 years Prelims & Mains</div>
+                <div class="path-card"><span class="font-semibold">Mocks:</span> Weekly full-length tests</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">6</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Revision & Current Affairs</h3>
+              <p class="text-slate-600 mt-1">Keep revising and stay updated with current events.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">Current Affairs:</span> Monthly compilations, PIB, Yojana</div>
+                <div class="path-card"><span class="font-semibold">Revision:</span> Short notes, flashcards</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="roadmap-step">
+            <div class="step-number">7</div>
+            <div class="step-card">
+              <h3 class="text-lg font-bold">Interview & Final Selection</h3>
+              <p class="text-slate-600 mt-1">Prepare for personality test with mock interviews.</p>
+              <div class="path-grid">
+                <div class="path-card"><span class="font-semibold">DAF:</span> Detailed Application Form preparation</div>
+                <div class="path-card"><span class="font-semibold">Mock Interviews:</span> With peers or experts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="notes.html" class="glass-card p-6 rounded-2xl block hover:shadow-lg transition">
+          <i class="fas fa-book text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">Notes</h3>
+          <p class="text-sm text-slate-600">Subject-wise study notes & summaries</p>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-          <ul class="navbar-nav align-items-center gap-1 gap-lg-3">
-            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="subjects.html">Subjects</a></li>
-            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
-            <li class="nav-item ms-lg-2">
-              <span class="profile-badge" onclick="location.href='login.html'">
-                <i class="bi bi-person-circle"></i>
-                <span id="usernameDisplay">Login</span>
-              </span>
-            </li>
-          </ul>
+        <a href="newspaper.html" class="glass-card p-6 rounded-2xl block hover:shadow-lg transition">
+          <i class="fas fa-newspaper text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">Daily Newspaper</h3>
+          <p class="text-sm text-slate-600">Current affairs from major dailies</p>
+        </a>
+        <a href="quiz.html" class="glass-card p-6 rounded-2xl block hover:shadow-lg transition">
+          <i class="fas fa-circle-question text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">Quiz</h3>
+          <p class="text-sm text-slate-600">Test your knowledge with MCQs</p>
+        </a>
+        <a href="practice.html" class="glass-card p-6 rounded-2xl block hover:shadow-lg transition">
+          <i class="fas fa-pen-to-square text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">Practice Questions</h3>
+          <p class="text-sm text-slate-600">Mains answer writing practice</p>
+        </a>
+        <a href="pyqs.html" class="glass-card p-6 rounded-2xl block hover:shadow-lg transition">
+          <i class="fas fa-file-lines text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">PYQs</h3>
+          <p class="text-sm text-slate-600">Previous year questions with solutions</p>
+        </a>
+        <div class="glass-card p-6 rounded-2xl">
+          <i class="fas fa-rocket text-3xl text-purple-600 mb-3"></i>
+          <h3 class="font-bold text-lg">Coming Soon</h3>
+          <p class="text-sm text-slate-600">Monthly current affairs & mock tests</p>
         </div>
       </div>
-    </nav>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6">
-            <h1>Crack UPSC with smart preparation</h1>
-            <p class="lead mt-3">
-              Master every subject with structured notes, interactive quizzes,
-              and a personal dashboard that tracks your progress toward the civil services exam.
-            </p>
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="login.html" class="btn btn-gradient btn-lg">
-                Start Learning <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="subjects.html" class="btn btn-outline-gradient btn-lg">
-                <i class="bi bi-book me-1"></i> Explore Subjects
-              </a>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="hero-graphic">
-              <div class="floating-card card1">
-                <i class="bi bi-book-half"></i><span>Polity</span>
-              </div>
-              <div class="floating-card card2">
-                <i class="bi bi-bank"></i><span>History</span>
-              </div>
-              <div class="floating-card card3">
-                <i class="bi bi-atom"></i><span>Science</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div id="footer" class="mt-16"></div>
+    </div>
+  </main>
 
-    <!-- STATS -->
-    <section class="py-4">
-      <div class="container">
-        <div class="row g-4">
-          <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card reveal">
-              <i class="bi bi-people-fill stat-icon"></i>
-              <div><h4>25K+</h4><p>Active Aspirants</p></div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card reveal">
-              <i class="bi bi-patch-question-fill stat-icon"></i>
-              <div><h4>5000+</h4><p>Practice Questions</p></div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card reveal">
-              <i class="bi bi-journal-bookmark-fill stat-icon"></i>
-              <div><h4>120+</h4><p>Study Notes</p></div>
-            </div>
-          </div>
-          <div class="col-6 col-lg-3">
-            <div class="card-soft stat-card reveal">
-              <i class="bi bi-trophy-fill stat-icon"></i>
-              <div><h4>98%</h4><p>Success Rate</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300 z-50 opacity-0 translate-y-4">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
-    <!-- SUBJECTS -->
-    <section class="py-5">
-      <div class="container">
-        <h2 class="section-title"><i class="bi bi-layers-fill me-2"></i>Popular Subjects</h2>
-        <div class="row g-4">
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-bank2 subject-icon"></i>
-              <h5>Polity</h5>
-              <p>Constitution & governance</p>
-              <span class="progress-badge">45% done</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-scroll subject-icon"></i>
-              <h5>History</h5>
-              <p>Ancient to modern India</p>
-              <span class="progress-badge">30% done</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-globe-americas subject-icon"></i>
-              <h5>Geography</h5>
-              <p>World & Indian geography</p>
-              <span class="progress-badge">60% done</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-atom subject-icon"></i>
-              <h5>Science</h5>
-              <p>Physics, bio & space</p>
-              <span class="progress-badge">20% done</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-graph-up-arrow subject-icon"></i>
-              <h5>Economy</h5>
-              <p>Budget, banking & trade</p>
-              <span class="progress-badge">50% done</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2">
-            <div class="card-soft subject-card reveal h-100" onclick="location.href='subjects.html'">
-              <i class="bi bi-newspaper subject-icon"></i>
-              <h5>Current Affairs</h5>
-              <p>Daily news & editorials</p>
-              <span class="progress-badge">75% done</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="py-4">
-      <div class="container">
-        <h2 class="section-title"><i class="bi bi-lightning-charge-fill me-2"></i>Why UPSC Prep?</h2>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3">
-            <div class="card-soft feature-card reveal h-100">
-              <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
-              <h5>Smart Timetable</h5>
-              <p>Plan your daily study schedule with automatic reminders and progress tracking.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="card-soft feature-card reveal h-100">
-              <div class="feature-icon"><i class="bi bi-patch-question"></i></div>
-              <h5>Interactive Quizzes</h5>
-              <p>Test your knowledge with MCQs, instant feedback, and detailed explanations.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="card-soft feature-card reveal h-100">
-              <div class="feature-icon"><i class="bi bi-pie-chart-fill"></i></div>
-              <h5>Progress Analytics</h5>
-              <p>Visual dashboards show your strengths, weak areas, and overall readiness.</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="card-soft feature-card reveal h-100">
-              <div class="feature-icon"><i class="bi bi-file-earmark-text"></i></div>
-              <h5>Curated Notes</h5>
-              <p>Concise, exam-oriented notes prepared by UPSC toppers and subject experts.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer text-center">
-      <div class="container">
-        <div class="d-flex justify-content-center gap-3 mb-3 fs-5">
-          <i class="bi bi-facebook"></i>
-          <i class="bi bi-twitter-x"></i>
-          <i class="bi bi-instagram"></i>
-          <i class="bi bi-youtube"></i>
-        </div>
-        <p class="mb-0">© 2026 UPSC Prep · Made for aspirants, by aspirants.</p>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
